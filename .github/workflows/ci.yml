@@ -1,0 +1,18 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build & run unit + grad-check tests (ISO C99 -O3 -Wall -Wextra -Werror)
+        run: make test
+      - name: Build & run ASan + UBSan suite
+        run: make asan
+      - name: Run live Selective Copying training & O(N) vs O(N^2) scaling benchmark
+        run: make bench
